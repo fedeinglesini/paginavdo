@@ -16,6 +16,7 @@
     <meta name="description" content="Portal oficial del sitio arqueológico e histórico Vuelta de Obligado (ProArHEP - UNLu). Campañas, historia del sitio, modelos 3D y más...">
 
     <link rel="icon" type="image/png" href="logoizq.png?v=2">
+    <link rel="preload" as="image" href="foto11.webp">
     <style>
         :root {
             --bg-dark: #0f172a;
@@ -199,7 +200,7 @@
         .modal-img {
             max-width: 100%; max-height: 68vh; object-fit: contain; border-radius: 10px;
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); user-select: none; -webkit-user-drag: none;
-            transition: transform 0.1s ease-out, opacity 0.25s ease; transform-origin: center center;
+            transition: transform 0.1s ease-out; transform-origin: center center;
         }
 
         .modal-nav-btn {
@@ -343,13 +344,13 @@
 </head>
 <body>
     <header id="siteHeader">
-        <div class="header-logo-left"><img src="logoizq.png" alt="Logo Izquierda" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="header-logo-left"><img src="logoizq.png" alt="Logo Izquierda" decoding="async" onerror="this.style.display='none'"></div>
         <div class="header-titles">
             <h1 class="header-title">Sitio arqueológico Vuelta de Obligado</h1>
             <p class="header-subtitle-main">ProArHEP</p>
             <p class="header-subtitle-sub">Programa de Arqueología Histórica y Estudios Pluridisciplinarios</p>
         </div>
-        <div class="header-logo-right"><img src="logoder.png" alt="Logo Derecha" loading="lazy" onerror="this.style.display='none'"></div>
+        <div class="header-logo-right"><img src="logoder.png" alt="Logo Derecha" decoding="async" onerror="this.style.display='none'"></div>
     </header>
 
     <div class="mobile-nav-container">
@@ -379,38 +380,38 @@
             <h2>Bienvenidos al portal del proyecto</h2>
             <p class="subtitle"></p>
 
-            <!-- CARRUSEL DE 8 FOTOS -->
+            <!-- CARRUSEL DE 8 FOTOS (CARGA INMEDIATA) -->
             <div class="carousel-container">
                 <div class="carousel-slide active" onclick="openModal(0)">
-                    <img src="foto11.webp" alt="Foto 1 del proyecto" loading="lazy" onerror="this.src='foto1.png'; this.onerror=null;">
+                    <img src="foto11.webp" alt="Foto 1 del proyecto" fetchpriority="high" decoding="async" onerror="this.src='foto1.png'; this.onerror=null;">
                     <div class="carousel-caption">Cartel del sitio arqueológico Vuelta de Obligado</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(1)">
-                    <img src="foto18.webp" alt="Foto 2 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto18.webp" alt="Foto 2 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">El Dr. Mariano Ramos mostrando el sitio histórico. Foto: Teo Quevedo</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(2)">
-                    <img src="foto13.webp" alt="Foto 3 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto13.webp" alt="Foto 3 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Cuadrícula arqueológica</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(3)">
-                    <img src="foto15.webp" alt="Foto 4 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto15.webp" alt="Foto 4 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Trabajos en cuadrícula en el sector monte</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(4)">
-                    <img src="foto21.webp" alt="Foto 5 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto21.webp" alt="Foto 5 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Trabajos con zaranda. Foto: Teo Quevedo</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(5)">
-                    <img src="foto19.jpg" alt="Foto 6 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto19.webp" alt="Foto 6 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Trabajos en campo. Foto: Teo Quevedo</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(6)">
-                    <img src="foto22.webp" alt="Foto 7 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto22.webp" alt="Foto 7 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Medición tridimensional de hallazgos. Foto: Flor Romero</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(7)">
-                    <img src="foto20.webp" alt="Foto 8 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <img src="foto20.webp" alt="Foto 8 del proyecto" decoding="async" onerror="this.style.display='none'">
                     <div class="carousel-caption">Trabajo de rotulación de materiales en campo. Foto: Flor Romero</div>
                 </div>
 
@@ -489,7 +490,7 @@
                     <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </button>
                 
-                <img id="modalImg" class="modal-img" src="" alt="Foto ampliada">
+                <img id="modalImg" class="modal-img" src="" alt="Foto ampliada" decoding="async">
                 
                 <button class="modal-nav-btn modal-next" onclick="goToSlide(currentSlide + 1); updateModalContent();" aria-label="Siguiente">
                     <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -504,7 +505,7 @@
     <footer>
         <div class="footer-left-block">
             <a href="https://www.unlu.edu.ar" class="footer-unlu-link" target="_blank" rel="noopener noreferrer" title="Universidad Nacional de Luján">
-                <img src="logounlu.png" alt="Logo UNLu" class="footer-unlu-logo" loading="lazy" onerror="this.style.display='none'">
+                <img src="logounlu.png" alt="Logo UNLu" class="footer-unlu-logo" decoding="async" onerror="this.style.display='none'">
             </a>
         </div>
         <div class="footer-center">
@@ -515,13 +516,13 @@
             <div class="footer-logos-title">Autores de logos:</div>
             <div class="footer-logo-item">
                 <a href="logoizq.png" target="_blank" rel="noopener noreferrer">
-                    <img src="logoizq.png" alt="Logo Izq" loading="lazy" onerror="this.style.display='none'">
+                    <img src="logoizq.png" alt="Logo Izq" decoding="async" onerror="this.style.display='none'">
                     <span>Juan Mariano Ramos</span>
                 </a>
             </div>
             <div class="footer-logo-item">
                 <a href="logoder.png" target="_blank" rel="noopener noreferrer">
-                    <img src="logoder.png" alt="Logo Der" loading="lazy" onerror="this.style.display='none'">
+                    <img src="logoder.png" alt="Logo Der" decoding="async" onerror="this.style.display='none'">
                     <span>Tec. Daniel Gomez</span>
                 </a>
             </div>
@@ -576,11 +577,13 @@
         const dots = document.querySelectorAll('.dot');
         const totalSlides = slides.length;
         let slideInterval;
+        let thumbsInitialized = false;
 
         function goToSlide(index) {
             currentSlide = (index + totalSlides) % totalSlides;
             slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
             dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            prefetchAdjacentSlides(currentSlide);
             if (modal.classList.contains('active')) {
                 resetZoom();
                 updateModalContent();
@@ -635,12 +638,13 @@
         }
 
         function initModalThumbs() {
+            if (thumbsInitialized) return;
             modalThumbsContainer.innerHTML = '';
             slides.forEach((slide, idx) => {
                 const imgEl = slide.querySelector('img');
                 const thumb = document.createElement('div');
                 thumb.className = `modal-thumb ${idx === currentSlide ? 'active' : ''}`;
-                thumb.innerHTML = `<img src="${imgEl.src}" alt="Miniatura ${idx + 1}" loading="lazy">`;
+                thumb.innerHTML = `<img src="${imgEl.currentSrc || imgEl.src}" alt="Miniatura ${idx + 1}" decoding="async">`;
                 thumb.addEventListener('click', (e) => {
                     e.stopPropagation();
                     goToSlide(idx);
@@ -648,6 +652,7 @@
                 });
                 modalThumbsContainer.appendChild(thumb);
             });
+            thumbsInitialized = true;
         }
 
         function openModal(index) {
@@ -671,21 +676,57 @@
             const activeSlideImg = slides[currentSlide].querySelector('img');
             const activeCaptionText = slides[currentSlide].querySelector('.carousel-caption').textContent;
             
-            modalImg.style.opacity = '0';
-            setTimeout(() => {
-                modalImg.src = activeSlideImg.src;
-                modalImg.alt = activeSlideImg.alt;
-                modalImg.style.opacity = '1';
-            }, 100);
+            modalImg.src = activeSlideImg.currentSrc || activeSlideImg.src;
+            modalImg.alt = activeSlideImg.alt;
+            modalImg.style.opacity = '1';
 
             modalCaption.textContent = activeCaptionText;
             modalCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
 
             modalThumbsContainer.querySelectorAll('.modal-thumb').forEach((t, i) => {
                 t.classList.toggle('active', i === currentSlide);
-                if (i === currentSlide) t.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                if (i === currentSlide) t.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
             });
         }
+
+        /* PRECARGA ESCALONADA TRAS EL LOAD (CON PRIORIDAD EN ADYACENTES) */
+        const preloadedSrcs = new Set();
+        function fetchImageOnce(src) {
+            if (!src || preloadedSrcs.has(src)) return;
+            preloadedSrcs.add(src);
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        }
+
+        function prefetchAdjacentSlides(index) {
+            const nextIdx = (index + 1) % totalSlides;
+            const prevIdx = (index - 1 + totalSlides) % totalSlides;
+            [nextIdx, prevIdx].forEach((i) => {
+                const img = slides[i]?.querySelector('img');
+                if (img) fetchImageOnce(img.getAttribute('src'));
+            });
+        }
+
+        function preloadCarouselInQueue() {
+            const queue = [];
+            for (let i = 1; i < totalSlides; i++) {
+                const img = slides[i]?.querySelector('img');
+                if (img && img.getAttribute('src')) queue.push(img.getAttribute('src'));
+            }
+            let pos = 0;
+            function step() {
+                if (pos >= queue.length) return;
+                fetchImageOnce(queue[pos++]);
+                setTimeout(step, 120);
+            }
+            setTimeout(step, 150);
+        }
+
+        window.addEventListener('load', () => {
+            prefetchAdjacentSlides(0);
+            preloadCarouselInQueue();
+        });
 
         /* ZOOM MOUSE Y RUEDA */
         modalImg.addEventListener('wheel', (e) => {
