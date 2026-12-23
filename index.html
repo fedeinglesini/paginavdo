@@ -379,15 +379,15 @@
             <h2>Bienvenidos al portal del proyecto</h2>
             <p class="subtitle"></p>
 
-            <!-- CARRUSEL DE 5 FOTOS -->
+            <!-- CARRUSEL DE 8 FOTOS -->
             <div class="carousel-container">
                 <div class="carousel-slide active" onclick="openModal(0)">
                     <img src="foto11.jpg" alt="Foto 1 del proyecto" loading="lazy" onerror="this.src='foto1.png'; this.onerror=null;">
                     <div class="carousel-caption">Cartel del sitio arqueológico Vuelta de Obligado</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(1)">
-                    <img src="foto14.jpg" alt="Foto 2 del proyecto" loading="lazy" onerror="this.style.display='none'">
-                    <div class="carousel-caption">Vista del paraje Vuelta de Obligado</div>
+                    <img src="foto18.jpg" alt="Foto 2 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <div class="carousel-caption">El Dr. Mariano Ramos mostrando el sitio histórico. Foto: Teo Quevedo</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(2)">
                     <img src="foto13.jpg" alt="Foto 3 del proyecto" loading="lazy" onerror="this.style.display='none'">
@@ -398,8 +398,20 @@
                     <div class="carousel-caption">Trabajos en cuadrícula en el sector monte</div>
                 </div>
                 <div class="carousel-slide" onclick="openModal(4)">
-                    <img src="foto16.jpg" alt="Foto 5 del proyecto" loading="lazy" onerror="this.style.display='none'">
-                    <div class="carousel-caption">Trabajos con zaranda en cuadrícula</div>
+                    <img src="foto21.jpg" alt="Foto 5 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <div class="carousel-caption">Trabajos con zaranda. Foto: Teo Quevedo</div>
+                </div>
+                <div class="carousel-slide" onclick="openModal(5)">
+                    <img src="foto19.jpg" alt="Foto 6 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <div class="carousel-caption">Trabajos en campo. Foto: Teo Quevedo</div>
+                </div>
+                <div class="carousel-slide" onclick="openModal(6)">
+                    <img src="foto22.jpg" alt="Foto 7 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <div class="carousel-caption">Medición tridimensional de hallazgos. Foto: Flor Romero</div>
+                </div>
+                <div class="carousel-slide" onclick="openModal(7)">
+                    <img src="foto20.jpg" alt="Foto 8 del proyecto" loading="lazy" onerror="this.style.display='none'">
+                    <div class="carousel-caption">Trabajo de rotulación de materiales en campo. Foto: Flor Romero</div>
                 </div>
 
                 <button class="carousel-btn prev" aria-label="Anterior" onclick="event.stopPropagation(); goToSlide(currentSlide - 1); resetInterval();">&#10094;</button>
@@ -412,6 +424,9 @@
                 <span class="dot" data-slide="2"></span>
                 <span class="dot" data-slide="3"></span>
                 <span class="dot" data-slide="4"></span>
+                <span class="dot" data-slide="5"></span>
+                <span class="dot" data-slide="6"></span>
+                <span class="dot" data-slide="7"></span>
             </div>
 
             <h3>Presentación</h3>
@@ -454,7 +469,7 @@
     <div id="imageModal" class="image-modal" onclick="closeModal()">
         <div class="modal-container" onclick="event.stopPropagation()">
             <div class="modal-top-bar">
-                <div id="modalCounter" class="modal-counter">1 / 5</div>
+                <div id="modalCounter" class="modal-counter">1 / 8</div>
                 <div class="modal-zoom-controls">
                     <button class="modal-tool-btn" onclick="zoomOut()" aria-label="Alejar">
                         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>
@@ -763,6 +778,7 @@
     </script>
 </body>
 </html>
+
 
 
 
