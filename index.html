@@ -35,7 +35,7 @@
         body { font-family: system-ui, -apple-system, sans-serif; background-color: var(--bg-dark); color: var(--text-dark); margin: 0; padding: 0; box-sizing: border-box; }
 
         header {
-            background: linear-gradient(var(--navy-overlay), var(--navy-overlay)), url('fondosuperior.jpg');
+            background: linear-gradient(var(--navy-overlay), var(--navy-overlay)), url('fondosuperior.webp');
             background-size: cover; background-position: center;
             padding: 2.2rem 2rem; display: flex; justify-content: space-between; align-items: center; color: var(--text-light);
         }
@@ -59,7 +59,7 @@
         .mobile-nav-container { display: none; }
 
         section {
-            background: linear-gradient(rgba(51, 65, 85, 0.82), rgba(51, 65, 85, 0.82)), url('fondocentral2.jpg');
+            background: linear-gradient(rgba(51, 65, 85, 0.82), rgba(51, 65, 85, 0.82)), url('fondocentral2.webp');
             background-size: cover; background-position: center; background-attachment: fixed;
             padding: 3rem 1rem; min-height: 65vh; display: flex; flex-direction: column; align-items: center;
             box-shadow: inset 0 10px 15px -10px rgba(0,0,0,0.3);
@@ -269,7 +269,7 @@
         }
 
         footer {
-            background: linear-gradient(rgba(27, 42, 74, 0.85), rgba(27, 42, 74, 0.85)), url('fondopie.jpg');
+            background: linear-gradient(rgba(27, 42, 74, 0.85), rgba(27, 42, 74, 0.85)), url('foto11.webp');
             background-size: 99% auto; background-position: 40% 43%; color: var(--text-light);
             padding: 2.5rem 2rem; font-size: 0.9rem; line-height: 1.6; box-shadow: inset 0 12px 15px -8px rgba(0,0,0,0.4);
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
@@ -380,7 +380,7 @@
             <h2>Bienvenidos al portal del proyecto</h2>
             <p class="subtitle"></p>
 
-            <!-- CARRUSEL DE 8 FOTOS (CARGA INMEDIATA) -->
+            <!-- CARRUSEL DE 8 FOTOS -->
             <div class="carousel-container">
                 <div class="carousel-slide active" onclick="openModal(0)">
                     <img src="foto11.webp" alt="Foto 1 del proyecto" fetchpriority="high" decoding="async" onerror="this.src='foto1.png'; this.onerror=null;">
@@ -675,13 +675,19 @@
         function updateModalContent() {
             const activeSlideImg = slides[currentSlide].querySelector('img');
             const activeCaptionText = slides[currentSlide].querySelector('.carousel-caption').textContent;
-            
-            modalImg.src = activeSlideImg.currentSrc || activeSlideImg.src;
-            modalImg.alt = activeSlideImg.alt;
-            modalImg.style.opacity = '1';
+            const nextSrc = activeSlideImg.currentSrc || activeSlideImg.src;
 
             modalCaption.textContent = activeCaptionText;
             modalCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+
+            if (modalImg.src !== nextSrc) {
+                modalImg.src = nextSrc;
+            }
+            modalImg.alt = activeSlideImg.alt;
+            modalImg.style.opacity = '1';
+            if (typeof modalImg.decode === 'function') {
+                modalImg.decode().catch(() => {});
+            }
 
             modalThumbsContainer.querySelectorAll('.modal-thumb').forEach((t, i) => {
                 t.classList.toggle('active', i === currentSlide);
@@ -689,14 +695,18 @@
             });
         }
 
-        /* PRECARGA ESCALONADA TRAS EL LOAD (CON PRIORIDAD EN ADYACENTES) */
-        const preloadedSrcs = new Set();
-        function fetchImageOnce(src) {
-            if (!src || preloadedSrcs.has(src)) return;
-            preloadedSrcs.add(src);
+        /* PRECARGA PARALELA ACOTADA + DECODIFICACIÓN PREVIA */
+        const preloadedMap = new Map();
+        function fetchAndDecode(src) {
+            if (!src) return;
+            if (preloadedMap.has(src)) return;
             const img = new Image();
             img.decoding = 'async';
             img.src = src;
+            preloadedMap.set(src, img);
+            if (typeof img.decode === 'function') {
+                img.decode().catch(() => {});
+            }
         }
 
         function prefetchAdjacentSlides(index) {
@@ -704,28 +714,33 @@
             const prevIdx = (index - 1 + totalSlides) % totalSlides;
             [nextIdx, prevIdx].forEach((i) => {
                 const img = slides[i]?.querySelector('img');
-                if (img) fetchImageOnce(img.getAttribute('src'));
+                if (img) fetchAndDecode(img.getAttribute('src'));
             });
         }
 
-        function preloadCarouselInQueue() {
+        function preloadCarouselInBatches() {
             const queue = [];
             for (let i = 1; i < totalSlides; i++) {
                 const img = slides[i]?.querySelector('img');
                 if (img && img.getAttribute('src')) queue.push(img.getAttribute('src'));
             }
+            const batchSize = 2;
             let pos = 0;
-            function step() {
+            function nextBatch() {
                 if (pos >= queue.length) return;
-                fetchImageOnce(queue[pos++]);
-                setTimeout(step, 120);
+                for (let b = 0; b < batchSize && pos < queue.length; b++, pos++) {
+                    fetchAndDecode(queue[pos]);
+                }
+                if (pos < queue.length) {
+                    setTimeout(nextBatch, 40);
+                }
             }
-            setTimeout(step, 150);
+            nextBatch();
         }
 
         window.addEventListener('load', () => {
             prefetchAdjacentSlides(0);
-            preloadCarouselInQueue();
+            preloadCarouselInBatches();
         });
 
         /* ZOOM MOUSE Y RUEDA */
@@ -819,6 +834,7 @@
     </script>
 </body>
 </html>
+
 
 
 
